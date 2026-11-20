@@ -6,12 +6,23 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     init() {
-        
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithDefaultBackground()
+        let titleColor = UIColor(named: "ToolbarTitle") ?? .label
+        appearance.titleTextAttributes = [.foregroundColor: titleColor]
+        appearance.largeTitleTextAttributes = [.foregroundColor: titleColor]
+
+        let navigationBar = UINavigationBar.appearance()
+        navigationBar.standardAppearance = appearance
+        navigationBar.scrollEdgeAppearance = appearance
+        navigationBar.compactAppearance = appearance
+        navigationBar.compactScrollEdgeAppearance = appearance
     }
-    
+
     var body: some View {
         TabView {
             Tab("Home", systemImage: "house") {
@@ -29,41 +40,47 @@ struct ContentView: View {
     }
 }
 
-private struct DemoItem: Identifiable, Hashable {
-    let id: String
-    let title: LocalizedStringResource
-    let detail: LocalizedStringResource
-
-    static func == (lhs: DemoItem, rhs: DemoItem) -> Bool {
-        lhs.id == rhs.id
-    }
-
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
-    }
-}
-
-private struct DemoTab: View {
+struct DemoTab: View {
     let title: LocalizedStringKey
     let items: [DemoItem]
 
+    @State private var toolbarVisibility: Visibility = .visible
+    @State private var lastContentOffset: CGFloat = 0.0
+
     var body: some View {
         NavigationStack {
-            List {
-                Section {
-                    Text("Prominent Section")
-                        .font(.title)
-                        .foregroundStyle(Color(uiColor: .systemBackground))
-                        .frame(maxWidth: .infinity)
+            ScrollView {
+                VStack(spacing: 0) {
+                    DemoProminentSection()
+                    DemoInsetSection(items: items)
                 }
-                .padding(.vertical, 64)
-                .listRowBackground(Color.primary)
-                
-                ForEach(items) { item in
-                    NavigationLink(value: item) {
-                        DemoRow(item: item)
+            }
+            .background {
+                Color(uiColor: .systemGroupedBackground)
+                    .ignoresSafeArea()
+            }
+            .onScrollPhaseChange { oldPhase, newPhase, context in
+                let currentOffset = context.geometry.contentOffset.y
+                let isScrollingDown = currentOffset > lastContentOffset
+
+                switch newPhase {
+                case .interacting, .tracking:
+                    break
+                case .animating, .decelerating:
+                    if oldPhase == .interacting || oldPhase == .tracking {
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            toolbarVisibility = isScrollingDown ? .hidden : .visible
+                        }
+                    }
+                case .idle:
+                    if oldPhase != .idle && abs(currentOffset - lastContentOffset) > 0 {
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            toolbarVisibility = isScrollingDown ? .hidden : .visible
+                        }
                     }
                 }
+
+                lastContentOffset = currentOffset
             }
             .navigationTitle(title)
             .toolbarTitleDisplayMode(.inlineLarge)
@@ -75,63 +92,9 @@ private struct DemoTab: View {
                     Image(systemName: "gear")
                 }
             }
+            .toolbarVisibility(toolbarVisibility, for: .navigationBar)
         }
     }
-}
-
-private struct DemoDetail: View {
-    let item: DemoItem
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(item.title)
-                .font(.title2)
-            Text(item.detail)
-                .foregroundStyle(.secondary)
-            Spacer()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .navigationTitle(item.title)
-        .toolbarTitleDisplayMode(.inline)
-    }
-}
-
-private struct DemoRow: View {
-    let item: DemoItem
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(item.title)
-            Text(item.detail)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
-    }
-}
-
-private let homeItems: [DemoItem] = (1...24).map { index in
-    DemoItem(
-        id: "home-\(index)",
-        title: "Home item \(index)",
-        detail: "A sample row on the Home tab."
-    )
-}
-
-private let exploreItems: [DemoItem] = (1...24).map { index in
-    DemoItem(
-        id: "explore-\(index)",
-        title: "Explore item \(index)",
-        detail: "A sample row on the Explore tab."
-    )
-}
-
-private let profileItems: [DemoItem] = (1...24).map { index in
-    DemoItem(
-        id: "profile-\(index)",
-        title: "Profile item \(index)",
-        detail: "A sample row on the Profile tab."
-    )
 }
 
 #Preview {
