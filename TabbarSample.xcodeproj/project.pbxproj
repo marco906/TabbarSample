@@ -14,19 +14,11 @@
 			remoteGlobalIDString = A99ED8C230AF5D5C0048B925;
 			remoteInfo = TabbarSample;
 		};
-		A99ED8DB30AF5D5D0048B925 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A99ED8BB30AF5D5C0048B925 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A99ED8C230AF5D5C0048B925;
-			remoteInfo = TabbarSample;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		A99ED8C330AF5D5C0048B925 /* TabbarSample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TabbarSample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A99ED8D030AF5D5D0048B925 /* TabbarSampleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TabbarSampleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		A99ED8DA30AF5D5D0048B925 /* TabbarSampleUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TabbarSampleUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -38,11 +30,6 @@
 		A99ED8D330AF5D5D0048B925 /* TabbarSampleTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = TabbarSampleTests;
-			sourceTree = "<group>";
-		};
-		A99ED8DD30AF5D5D0048B925 /* TabbarSampleUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = TabbarSampleUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -62,13 +49,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A99ED8D730AF5D5D0048B925 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -77,7 +57,6 @@
 			children = (
 				A99ED8C530AF5D5C0048B925 /* TabbarSample */,
 				A99ED8D330AF5D5D0048B925 /* TabbarSampleTests */,
-				A99ED8DD30AF5D5D0048B925 /* TabbarSampleUITests */,
 				A99ED8C430AF5D5C0048B925 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -87,7 +66,6 @@
 			children = (
 				A99ED8C330AF5D5C0048B925 /* TabbarSample.app */,
 				A99ED8D030AF5D5D0048B925 /* TabbarSampleTests.xctest */,
-				A99ED8DA30AF5D5D0048B925 /* TabbarSampleUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -140,29 +118,6 @@
 			productReference = A99ED8D030AF5D5D0048B925 /* TabbarSampleTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		A99ED8D930AF5D5D0048B925 /* TabbarSampleUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A99ED8EA30AF5D5D0048B925 /* Build configuration list for PBXNativeTarget "TabbarSampleUITests" */;
-			buildPhases = (
-				A99ED8D630AF5D5D0048B925 /* Sources */,
-				A99ED8D730AF5D5D0048B925 /* Frameworks */,
-				A99ED8D830AF5D5D0048B925 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				A99ED8DC30AF5D5D0048B925 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				A99ED8DD30AF5D5D0048B925 /* TabbarSampleUITests */,
-			);
-			name = TabbarSampleUITests;
-			packageProductDependencies = (
-			);
-			productName = TabbarSampleUITests;
-			productReference = A99ED8DA30AF5D5D0048B925 /* TabbarSampleUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -177,10 +132,6 @@
 						CreatedOnToolsVersion = 26.6;
 					};
 					A99ED8CF30AF5D5D0048B925 = {
-						CreatedOnToolsVersion = 26.6;
-						TestTargetID = A99ED8C230AF5D5C0048B925;
-					};
-					A99ED8D930AF5D5D0048B925 = {
 						CreatedOnToolsVersion = 26.6;
 						TestTargetID = A99ED8C230AF5D5C0048B925;
 					};
@@ -202,7 +153,6 @@
 			targets = (
 				A99ED8C230AF5D5C0048B925 /* TabbarSample */,
 				A99ED8CF30AF5D5D0048B925 /* TabbarSampleTests */,
-				A99ED8D930AF5D5D0048B925 /* TabbarSampleUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -216,13 +166,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A99ED8CE30AF5D5D0048B925 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A99ED8D830AF5D5D0048B925 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -246,13 +189,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A99ED8D630AF5D5D0048B925 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -260,11 +196,6 @@
 			isa = PBXTargetDependency;
 			target = A99ED8C230AF5D5C0048B925 /* TabbarSample */;
 			targetProxy = A99ED8D130AF5D5D0048B925 /* PBXContainerItemProxy */;
-		};
-		A99ED8DC30AF5D5D0048B925 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = A99ED8C230AF5D5C0048B925 /* TabbarSample */;
-			targetProxy = A99ED8DB30AF5D5D0048B925 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -498,46 +429,6 @@
 			};
 			name = Release;
 		};
-		A99ED8EB30AF5D5D0048B925 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 8Q24JJ6J4V;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mwaretechnologies.TabbarSampleUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = TabbarSample;
-			};
-			name = Debug;
-		};
-		A99ED8EC30AF5D5D0048B925 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 8Q24JJ6J4V;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.mwaretechnologies.TabbarSampleUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = TabbarSample;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -564,15 +455,6 @@
 			buildConfigurations = (
 				A99ED8E830AF5D5D0048B925 /* Debug */,
 				A99ED8E930AF5D5D0048B925 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		A99ED8EA30AF5D5D0048B925 /* Build configuration list for PBXNativeTarget "TabbarSampleUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A99ED8EB30AF5D5D0048B925 /* Debug */,
-				A99ED8EC30AF5D5D0048B925 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

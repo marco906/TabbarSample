@@ -26,7 +26,7 @@ struct DemoProminentSection: View {
     var body: some View {
         Text("Prominent Section")
             .font(.title)
-            .foregroundStyle(Color(uiColor: .systemBackground))
+            .foregroundStyle(Color.primaryInverted)
             .padding(.horizontal, 16)
             .padding(.vertical, 150)
             .frame(maxWidth: .infinity)
@@ -94,6 +94,7 @@ struct DemoDetail: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .navigationTitle(item.title)
+        // .toolbarTitleDisplayMode(.inlineLarge)
     }
 }
 
