@@ -28,9 +28,8 @@ struct DemoProminentSection: View {
             .font(.title)
             .foregroundStyle(Color(uiColor: .systemBackground))
             .padding(.horizontal, 16)
-            .padding(.vertical, 80)
+            .padding(.vertical, 150)
             .frame(maxWidth: .infinity)
-            .background(Color.toolbarTitle)
     }
 }
 
@@ -95,7 +94,6 @@ struct DemoDetail: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .navigationTitle(item.title)
-        .toolbarTitleDisplayMode(.inline)
     }
 }
 
